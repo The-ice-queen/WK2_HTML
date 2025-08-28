@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <title>HTML5 Basics + Forms (No JavaScript)</title>
+ <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+ <header class="site-header">
+   <h1>HTML5 Elements Demo</h1>
+   <p>Lists, tables, media, and an accessible form using only native HTML5 features.</p>
+   <nav aria-label="Page sections">
+     <ul class="nav">
+       <li><a href="#lists">Lists</a></li>
+       <li><a href="#media">Media</a></li>
+       <li><a href="#table">Table</a></li>
+       <li><a href="#form">HTML5 Form</a></li>
+     </ul>
+   </nav>
+ </header>
+
+ <main id="content">
+   <!-- LISTS -->
+   <section id="lists" class="card">
+     <h2>Organizing Content with Lists</h2>
+     <article>
+       <h3>Unordered List</h3>
+       <ul>
+         <li>Fresh fruits</li>
+         <li>Vegetables</li>
+         <li>Whole grains</li>
+       </ul>
+     </article>
+
+     <article>
+       <h3>Ordered List</h3>
+       <ol>
+         <li>Gather requirements</li>
+         <li>Design the interface</li>
+         <li>Build and validate the form</li>
+       </ol>
+     </article>
+
+     <article>
+       <h3>Description List</h3>
+       <dl>
+         <dt>HTML</dt>
+         <dd>Structure and meaning of content.</dd>
+         <dt>CSS</dt>
+         <dd>Presentation and layout.</dd>
+         <dt>Validation</dt>
+         <dd>Constraints built into HTML form controls.</dd>
+       </dl>
+     </article>
+   </section>
+
+   <!-- MEDIA -->
+   <section id="media" class="card">
+     <h2>Embedding Media with Semantic HTML</h2>
+
+     <figure>
+       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/June_odd-eyed-cat.jpg/640px-June_odd-eyed-cat.jpg" width="360" height="240" alt="A white cat with odd-colored eyes" />
+       <figcaption>An image wrapped in a &lt;figure&gt; with a descriptive caption.</figcaption>
+     </figure>
+
+     <figure>
+       <audio controls preload="metadata">
+         <source src="https://upload.wikimedia.org/wikipedia/commons/4/49/Beethoven_Moonlight_1st_movement.ogg" type="audio/ogg">
+         <p>Your browser does not support the audio element.</p>
+       </audio>
+       <figcaption>Native <code>&lt;audio&gt;</code> player with controls.</figcaption>
+     </figure>
+
+     <figure>
+       <video controls width="480" preload="metadata" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/HTML5_logo_and_wordmark.svg/320px-HTML5_logo_and_wordmark.svg.png">
+         <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/Big_Buck_Bunny_Trailer_400p.ogv/Big_Buck_Bunny_Trailer_400p.ogv.360p.vp9.webm" type="video/webm">
+         <source src="https://upload.wikimedia.org/wikipedia/commons/8/87/Big_Buck_Bunny_Trailer_400p.ogv" type="video/ogg">
+         <p>Your browser does not support the video element.</p>
+       </video>
+       <figcaption>Native <code>&lt;video&gt;</code> player with alternate sources.</figcaption>
+     </figure>
+   </section>
+
+   <!-- TABLE -->
+   <section id="table" class="card">
+     <h2>Accessible Table</h2>
+     <p id="priceTableDesc">A simple table with caption, header groups, and scope attributes.</p>
+     <table aria-describedby="priceTableDesc">
+       <caption>Sample Price List</caption>
+       <thead>
+         <tr>
+           <th scope="col">Item</th>
+           <th scope="col">Unit</th>
+           <th scope="col">Price (Naira)</th>
+         </tr>
+       </thead>
+       <tbody>
+         <tr>
+           <th scope="row">Apples</th>
+           <td>1 kg</td>
+           <td>3725.50</td>
+         </tr>
+         <tr>
+           <th scope="row">Carrots</th>
+           <td>1 kg</td>
+           <td>1670.75</td>
+         </tr>
+         <tr>
+           <th scope="row">Rice</th>
+           <td>5 kg</td>
+           <td>1850.00</td>
+         </tr>
+       </tbody>
+       <tfoot>
+         <tr>
+           <th scope="row" colspan="2">Average price</th>
+           <td>2415.48</td>
+         </tr>
+       </tfoot>
+     </table>
+   </section>
+
+   <!-- FORM -->
+   <section id="form" class="card">
+     <h2>Complete this Biota</h2>
+     <p>Accurately fill this form.</p>
+
+     <form action="#" method="post" aria-describedby="formHelp">
+       <p id="formHelp">Fields marked with <span aria-hidden="true">*</span> are required.</p>
+
+       <fieldset>
+         <legend>Account</legend>
+         <div class="field">
+           <label for="email">Email <span aria-hidden="true">*</span></label>
+           <input id="email" name="email" type="email" required autocomplete="email" placeholder="Dimf-kiaFarmsandFoods@gmail.com" />
+         </div>
+
+         <div class="field">
+           <label for="password">Password <span aria-hidden="true">*</span></label>
+           <input id="password" name="password" type="password" required minlength="8" maxlength="64" aria-describedby="pwHelp" />
+           <small id="pwHelp">8–64 characters.</small>
+         </div>
+       </fieldset>
+
+       <fieldset>
+         <legend>Profile</legend>
+
+         <div class="field">
+           <label for="fullname">Full name <span aria-hidden="true">*</span></label>
+           <input id="fullname" name="fullname" type="text" required minlength="2" maxlength="60" />
+         </div>
+
+         <div class="field">
+           <label for="phone">Phone</label>
+           <input id="phone" name="phone" type="tel" inputmode="tel" pattern="^\\+?\\d{10,15}$" placeholder="+2348012345678" aria-describedby="phoneHelp" />
+           <small id="phoneHelp">Digits only, 10–15, optional leading +</small>
+         </div>
+
+         <div class="field">
+           <label for="age">Age</label>
+           <input id="age" name="age" type="number" min="16" max="120" step="1" />
+         </div>
+
+         <div class="field">
+           <label for="favcolor">Favorite color</label>
+           <input id="favcolor" name="favorite_color" type="color" />
+         </div>
+
+         <div class="field">
+           <label for="website">Website</label>
+           <input id="website" name="website" type="url" placeholder="https://Dimf-Kia Farms and Foods.com" />
+         </div>
+
+         <div class="field">
+           <label for="country">Country</label>
+           <input list="countries" id="country" name="country" placeholder="Start typing..." />
+           <datalist id="countries">
+             <option value="Nigeria"></option>
+             <option value="Ghana"></option>
+             <option value="Kenya"></option>
+             <option value="United Kingdom"></option>
+             <option value="United States"></option>
+           </datalist>
+         </div>
+
+         <div class="field">
+           <label for="avatar">Profile photo (PNG or JPEG)</label>
+           <input id="avatar" name="avatar" type="file" accept=".png,.jpg,.jpeg" />
+         </div>
+       </fieldset>
+
+       <fieldset>
+         <legend>Preferences</legend>
+
+         <div class="field">
+           <span class="label">Newsletter</span>
+           <label><input type="checkbox" name="newsletter" value="weekly" /> Weekly</label>
+           <label><input type="checkbox" name="newsletter" value="monthly" /> Monthly</label>
+         </div>
+
+         <div class="field">
+           <span class="label">Contact method <span aria-hidden="true">*</span></span>
+           <label><input type="radio" name="contact" value="email" required /> Email</label>
+           <label><input type="radio" name="contact" value="phone" /> Phone</label>
+         </div>
+
+         <div class="field">
+           <label for="satisfaction">Satisfaction (1–10)</label>
+           <input id="satisfaction" name="satisfaction" type="range" min="1" max="10" step="1" />
+         </div>
+
+         <div class="field">
+           <label for="appt">Preferred appointment</label>
+           <input id="appt" name="appt" type="datetime-local" />
+         </div>
+       </fieldset>
+    </fieldset>
+         <legend>Message</legend>
+         <div class="field">
+           <label for="message">Tell us more</label>
+           <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Write your message (max 500 chars)"></textarea>
+         </div>
+       </fieldset>
+
+       <div class="actions">
+         <button type="submit">Submit</button>
+         <button type="reset">Reset</button>
+       </div>
+     </form>
+   </section>
+ </main>
+
+ <footer class="site-footer">
+   <small>&copy; 2025 Dimf-Kia Farms and Foods. Fresh from Farm to Table.</small>
+ </footer>
+</body>
+</html>
